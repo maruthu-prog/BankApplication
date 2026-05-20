@@ -1,0 +1,203 @@
+ Console.WriteLine("********************");
+ Console.WriteLine("HATTON NATIONAL BANK");
+ Console.WriteLine("********************");
+
+ Console.WriteLine(" ");
+
+ Console.WriteLine("---------------");
+ Console.WriteLine("Welcome to HNB");
+ Console.WriteLine("---------------");
+
+ Console.WriteLine(" ");
+
+ Console.WriteLine("Press any key to continue...");
+
+ string bankname = "HATTON NATIONAL BANK";
+ string accountHolder = "RAVIKUMAR";
+ int accountNumber = 09678542;
+ double accountbalance = 9565.75;
+
+ Console.WriteLine($"ACCOUNT HOLDER : {accountHolder}");
+ Console.WriteLine($"ACCOUNT NUMBER : {accountNumber}");
+ Console.WriteLine($"CURRENT BALANCE : {accountbalance}");
+
+
+
+ Console.WriteLine("Enter your name : ");
+ string userinput = Console.ReadLine();
+
+ Console.WriteLine($"WELCOME , {userinput}");
+
+ Console.WriteLine("Enter your opening balance : ");
+ double.TryParse(Console.ReadLine(), out double openingbalance);
+
+
+
+ decimal accountBalance = 9565.75m;
+ Console.WriteLine($"CURRENT BALANCE : ${accountBalance:F2} ");
+
+ Console.WriteLine("******* menu ******* ");
+ Console.WriteLine("1. ACCOUNT DEATAILS ");
+ Console.WriteLine("2. BALANCE ");
+ Console.WriteLine("3. DEPOSIT MONEY ");
+ Console.WriteLine("4. WIYHDRAW MONEY ");
+ Console.WriteLine("5. EXIT ");
+
+
+ Console.WriteLine("Enter your choise (1-5): ");
+ int.TryParse(Console.ReadLine(), out int choise);
+
+ if (choise == 1)
+ {
+     Console.WriteLine($"ACCOUNT HOLDER : {accountHolder}");
+     Console.WriteLine($"ACCOUNT NUMBER : {accountNumber}");
+     Console.WriteLine($"CURRENT BALANCE : {accountbalance}");
+ }
+ else if (choise == 2)
+ {
+     Console.WriteLine($"CURRENT BALANCE : ${accountbalance:F2} ");
+ }
+ else if (choise == 3)
+ {
+     Console.WriteLine(" DEPOSIT MONEY ");
+     Console.WriteLine("Enter amount to deposit : $ ");
+ }
+ else if (choise == 4)
+ {
+     Console.WriteLine("  WITHDRAW MONEY ");
+     Console.WriteLine("Enter amount to withdraw : $ ");
+ }
+ else if (choise == 5)
+ {
+     Console.WriteLine("EXIT");
+ }
+ else
+ {
+     Console.WriteLine("! invalid choise ! please enter 1-5 ");
+ }
+
+
+     switch (choise)
+     {
+         case 1:
+
+             Console.WriteLine($"ACCOUNT HOLDER : {accountHolder}");
+             Console.WriteLine($"ACCOUNT NUMBER : {accountNumber}");
+             Console.WriteLine($"CURRENT BALANCE : {accountbalance}");
+             break;
+
+         case 2:
+             Console.WriteLine($"CURRENT BALANCE : ${accountbalance:F2} ");
+             break;
+
+         case 3:
+             Console.WriteLine("Enter amount to deposit : $ ");
+             break;
+
+         case 4:
+             Console.WriteLine("Enter amount to withdraw : $ ");
+             break;
+
+         case 5:
+             Console.WriteLine("Thank you ! EXIT ");
+             break;
+
+         default:
+             Console.WriteLine("! invalid choise ! please enter 1-5 ");
+             break;
+     }
+
+
+ Console.WriteLine("Enter amount to deposite : $ ");
+ decimal.TryParse(Console.ReadLine(), out decimal deposite);
+
+ if (deposite > 0)
+ {
+     accountBalance += deposite;
+     Console.WriteLine("valid amount");
+     Console.WriteLine($"update balance : {accountBalance}");
+ }
+ else
+ {
+     Console.WriteLine("Amount must be higer than 0");
+ }
+ 
+
+ Console.WriteLine("Enter amount to withdrawl : $ ");
+ decimal.TryParse(Console.ReadLine(), out decimal withdrawl);
+
+ if (withdrawl > 0)
+ {
+     Console.WriteLine("valid amount");
+ }
+ else
+ {
+     Console.WriteLine("Amount must be higer than 0");
+ }
+
+
+  if (withdrawl <= accountBalance)
+ {
+     accountBalance -= withdrawl;
+     Console.WriteLine("succesful");
+     Console.WriteLine($"remaining balance : {accountBalance}");
+ }
+ else
+ {
+     Console.WriteLine("invalid amount");
+ }
+
+ while (true)
+ {
+     Console.Clear();
+
+     Console.WriteLine("******* MENU *******");
+     Console.WriteLine("1. ACCOUNT DETAILS");
+     Console.WriteLine("2. CHECK BALANCE");
+     Console.WriteLine("3. DEPOSIT MONEY");
+     Console.WriteLine("4. WITHDRAW MONEY");
+     Console.WriteLine("5. EXIT");
+
+     Console.Write("Enter your choice: ");
+     int.TryParse(Console.ReadLine(), out int choice);
+
+     switch (choice)
+     {
+         case 1:
+             Console.WriteLine("ACCOUNT DETAILS");
+             break;
+
+         case 2:
+             Console.WriteLine("CHECK BALANCE");
+             break;
+
+         case 3:
+             Console.WriteLine("DEPOSIT MONEY");
+             break;
+
+         case 4:
+             Console.WriteLine("WITHDRAW MONEY");
+             break;
+
+         case 5:
+             Console.WriteLine("Thank you! EXIT");
+             return;
+
+         default:
+             Console.WriteLine("Invalid choice!");
+             break;
+     }
+
+     Console.WriteLine("\nPress any key to return to menu...");
+
+     Console.Clear();
+
+     Console.ReadKey();
+
+
+
+
+
+     Console.Clear();
+
+ }
